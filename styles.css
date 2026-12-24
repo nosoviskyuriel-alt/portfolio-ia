@@ -223,10 +223,8 @@ footer :focus-visible{outline-color:#fff}
 .saltos{display:none}
 @media(max-width:760px){
  .saltos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px var(--marco) 0}
- .saltos button{display:flex;align-items:center;gap:8px;min-height:72px;padding:10px;background:var(--gris);border:0;border-radius:var(--r1);text-align:left;line-height:1.2}
- .saltos button:last-child{justify-content:flex-end;text-align:right}
- .saltos small,.saltos b{display:block;font-size:var(--chico)}
- .saltos small{color:var(--suave)}
+ .saltos button{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px;background:var(--gris);border:0;border-radius:99px;font-size:var(--chico)}
+ .saltos button:last-child{justify-content:flex-end}
  .saltos i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--fluo);color:var(--tinta)}
  .mandos .fin{display:none}
 }

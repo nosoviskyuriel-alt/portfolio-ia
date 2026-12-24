@@ -111,12 +111,12 @@ const suave=quieto?'auto':'smooth';
 const ir=id=>{history.replaceState(null,'','#'+id);abrir(id);scrollTo({top:$('main').getBoundingClientRect().top+scrollY,behavior:suave});$('#tab-'+id).focus({preventScroll:true})};
 /* Celular: anterior y siguiente, debajo de la caja del proyecto */
 const saltos=$('.saltos');
-saltos.innerHTML=`<button type="button"><i>${I.izq}</i><span><small></small> <b></b></span></button><button type="button"><span><small></small> <b></b></span><i>${I.der}</i></button>`;
+saltos.innerHTML=`<button type="button"><i>${I.izq}</i><b></b></button><button type="button"><b></b><i>${I.der}</i></button>`;
 const verSaltos=()=>{
  const n=PROYECTOS.findIndex(p=>!$(`#${p.id}-panel`).hidden);
  [[n-1,'Anterior'],[(n+1)%PROYECTOS.length,'Siguiente']].forEach(([q,t],i)=>{
   const o=PROYECTOS.at(q), b=saltos.children[i];
-  $('small',b).textContent=T(t); $('b',b).textContent=T(o.tab); b.onclick=()=>ir(o.id);
+  $('b',b).textContent=T(t); b.setAttribute('aria-label',T(t)+': '+T(o.tab)); b.onclick=()=>ir(o.id);
  });
 };
 const revisar=PROYECTOS.map((p,n)=>{
