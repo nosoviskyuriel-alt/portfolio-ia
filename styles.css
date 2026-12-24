@@ -231,3 +231,20 @@ footer :focus-visible{outline-color:#fff}
  .mandos .adelante i{background:#fff}
  .mandos .fin{display:none}
 }
+/* En el celular todas las cajas arrancan a la misma distancia del borde y tienen el mismo aire adentro */
+@media(max-width:760px){
+ :root{--marco:12px;--dentro:22px}
+ .barra{margin-inline:var(--marco)}
+ .panel{padding-left:var(--dentro)}
+ .texto{padding-right:var(--dentro)}
+ .mandos{padding-right:var(--dentro)}
+ .saltos{margin-right:var(--dentro)}
+ .saltos button{gap:8px}
+ .saltos i{width:42px;height:42px}
+ .usos{margin-inline:calc(var(--marco) - var(--borde))}
+ summary{padding-left:var(--dentro)}
+ .abierto{padding-inline:var(--dentro)}
+ .abierto+.abierto{margin-inline:var(--dentro);padding-inline:0}
+ footer .ancho{padding-inline:var(--dentro)}
+}
+@media(max-width:760px){summary i{right:var(--dentro)}}
