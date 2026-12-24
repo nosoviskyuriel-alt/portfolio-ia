@@ -219,3 +219,15 @@ footer :focus-visible{outline-color:#fff}
 .viva[data-fase="2"] span:first-child>*{transform:translateY(-.75em) rotate(-3deg);transition-duration:.3s,.2s;transition-delay:calc(var(--k)*18ms)}
 @media(max-width:760px){.viva h2{font-size:min(14.5vw,13svh)}.viva h2.en{font-size:min(11.4vw,13svh)}}
 .para p+p{margin-top:16px}
+/* En el celular: pasar de proyecto sin recorrer toda la tira */
+.saltos{display:none}
+@media(max-width:760px){
+ .saltos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-right:calc(var(--borde) - var(--marco));padding-top:16px;border-top:1px solid #ffffff33}
+ .saltos button{display:flex;align-items:center;gap:10px;min-height:64px;padding:0;background:none;border:0;text-align:left;line-height:1.2}
+ .saltos button:last-child{justify-content:flex-end;text-align:right}
+ .saltos small,.saltos b{display:block;font-size:var(--chico)}
+ .saltos small{color:#d0cac7}
+ .saltos i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--fluo);color:var(--tinta)}
+ .mandos .adelante i{background:#fff}
+ .mandos .fin{display:none}
+}

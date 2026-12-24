@@ -46,12 +46,14 @@ const pieza=(o,abierto)=>{
 const paso=(b,sola)=>`<section class="paso${b.titulo?"":" sin"}" data-titulo="${esc(b.titulo||'')}"><header>${b.titulo?`<h3>${esc(b.titulo)}</h3>`:''}${b.texto||b.credito?`<p>${[b.texto,b.credito].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join(' ')}</p>`:''}</header><div class="piezas">${b.piezas.map(o=>pieza(o,sola)).join('')}</div></section>`;
 
 $('#tabs').innerHTML=PROYECTOS.map(p=>`<button type="button" role="tab" id="tab-${p.id}" aria-controls="${p.id}-panel" data-id="${p.id}">${esc(p.tab)}</button>`).join('');
-$('#paneles').innerHTML=PROYECTOS.map(p=>{
+$('#paneles').innerHTML=PROYECTOS.map((p,n)=>{
+ const antes=PROYECTOS.at(n-1), luego=PROYECTOS[(n+1)%PROYECTOS.length];
  const ps=pasos(p), sola=ps.length===1&&ps[0].piezas.length===1;
  return `<section class="panel" role="tabpanel" id="${p.id}-panel" aria-labelledby="tab-${p.id}" hidden>
 <div class="texto"><h2>${esc(p.titulo)}</h2>${p.texto.map(t=>`<p>${esc(t)}</p>`).join('')}<dl><dt>Motor</dt><dd>${esc(p.motor)}</dd></dl></div>
 <div class="recorrido"><div class="tira" tabindex="0" role="region" aria-label="Piezas de ${esc(p.titulo)}">${ps.map(b=>paso(b,sola)).join('')}</div>
-<div class="mandos"><button type="button" class="atras"><i>${I.izq}</i><span></span></button><button type="button" class="adelante"><span></span><i>${I.der}</i></button></div></div></section>`}).join('');
+<div class="mandos"><button type="button" class="atras"><i>${I.izq}</i><span></span></button><button type="button" class="adelante"><span></span><i>${I.der}</i></button></div>
+<div class="saltos"><button type="button" data-ir="${antes.id}"><i>${I.izq}</i><span><small>Anterior</small> <b>${esc(antes.tab)}</b></span></button><button type="button" data-ir="${luego.id}"><span><small>Siguiente</small> <b>${esc(luego.tab)}</b></span><i>${I.der}</i></button></div></div></section>`}).join('');
 
 /* Videos: se bajan recién cuando se ven, y se pausan al salir de pantalla */
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -108,6 +110,7 @@ addEventListener('scroll',resaltar,{passive:true}); addEventListener('resize',re
 /* Tiras: avanzar por pasos, arrastrar con el mouse, abrir prompts */
 const suave=quieto?'auto':'smooth';
 const ir=id=>{history.replaceState(null,'','#'+id);abrir(id);scrollTo({top:$('main').getBoundingClientRect().top+scrollY,behavior:suave});$('#tab-'+id).focus({preventScroll:true})};
+$$('.saltos button').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
 const revisar=PROYECTOS.map((p,n)=>{
  const panel=$(`#${p.id}-panel`), tira=$('.tira',panel), ps=$$('.paso',tira), atras=$('.atras',panel), sig=$('.adelante',panel);
  const otro=PROYECTOS[(n+1)%PROYECTOS.length]; let k=0;
@@ -123,7 +126,7 @@ const revisar=PROYECTOS.map((p,n)=>{
   $('span',atras).textContent=T(atras.dentro||!k?'Volver':ps[k-1].dataset.titulo);
   sig.dentro=sigue;
   $('span',sig).textContent=sigue||k===ps.length-1&&queda?T('Ver más'):k<ps.length-1?T(ps[k+1].dataset.titulo):T('Siguiente proyecto')+': '+T(otro.tab);
-  sig.fin=!queda;
+  sig.fin=!queda; sig.classList.toggle('fin',!queda);
  };
  tira.addEventListener('scroll',ver,{passive:true}); new ResizeObserver(ver).observe(tira);
  atras.onclick=()=>tira.scrollTo({left:atras.dentro?Math.max(x(ps[k]),tira.scrollLeft-tira.clientWidth*.85):k?x(ps[k-1]):0,behavior:suave});
