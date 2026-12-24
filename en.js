@@ -1,7 +1,7 @@
 /* Textos en inglés. La clave es el texto en español tal como está en el sitio. */
 const EN={
 "Uriel Nosovisky, imagen y video con IA":"Uriel Nosovisky, AI image and video",
-"Portfolio de generación con inteligencia artificial":"Generative artificial intelligence portfolio",
+"Portfolio de generación con inteligencia artificial":"Generative AI Portfolio",
 "Diseñador de producto, pero ahora dirijo cámaras que no existen.":"Product designer, but now I direct cameras that don't exist.",
 "Uriel apoyado en un muro al atardecer. Detrás del puente se levanta un gato gigante, adelante frena un auto rojo y una bota flota sobre su mano":"Uriel leaning on a wall at sunset. A giant cat rises behind the bridge, a red car pulls up in front and a boot floats above his hand",
 "Idioma":"Language",
