@@ -47,14 +47,12 @@ const pieza=(o,abierto)=>{
 const paso=(b,sola)=>`<section class="paso${b.titulo?"":" sin"}" data-titulo="${esc(b.titulo||'')}"><header>${b.titulo?`<h3>${esc(b.titulo)}</h3>`:''}${b.texto||b.credito?`<p>${[b.texto,b.credito].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join(' ')}</p>`:''}</header><div class="piezas">${b.piezas.map(o=>pieza(o,sola)).join('')}</div></section>`;
 
 $('#tabs').innerHTML=PROYECTOS.map(p=>`<button type="button" role="tab" id="tab-${p.id}" aria-controls="${p.id}-panel" data-id="${p.id}">${esc(p.tab)}</button>`).join('');
-$('#paneles').innerHTML=PROYECTOS.map((p,n)=>{
- const antes=PROYECTOS.at(n-1), luego=PROYECTOS[(n+1)%PROYECTOS.length];
+$('#paneles').innerHTML=PROYECTOS.map(p=>{
  const ps=pasos(p), sola=ps.length===1&&ps[0].piezas.length===1;
  return `<section class="panel" role="tabpanel" id="${p.id}-panel" aria-labelledby="tab-${p.id}" hidden>
 <div class="texto"><h2>${esc(p.titulo)}</h2>${p.texto.map(t=>`<p>${esc(t)}</p>`).join('')}<dl><dt>Motor</dt><dd>${esc(p.motor)}</dd></dl></div>
 <div class="recorrido"><div class="tira" tabindex="0" role="region" aria-label="Piezas de ${esc(p.titulo)}">${ps.map(b=>paso(b,sola)).join('')}</div>
-<div class="mandos"><button type="button" class="atras"><i>${I.izq}</i><span></span></button><button type="button" class="adelante"><span></span><i>${I.der}</i></button></div>
-<div class="saltos"><button type="button" data-ir="${antes.id}"><i>${I.izq}</i><span><small>Anterior</small> <b>${esc(antes.tab)}</b></span></button><button type="button" data-ir="${luego.id}"><span><small>Siguiente</small> <b>${esc(luego.tab)}</b></span><i>${I.der}</i></button></div></div></section>`}).join('');
+<div class="mandos"><button type="button" class="atras"><i>${I.izq}</i><span></span></button><button type="button" class="adelante"><span></span><i>${I.der}</i></button></div></div></section>`}).join('');
 
 /* Videos: se bajan recién cuando se ven, y se pausan al salir de pantalla */
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -111,7 +109,16 @@ addEventListener('scroll',resaltar,{passive:true}); addEventListener('resize',re
 /* Tiras: avanzar por pasos, arrastrar con el mouse, abrir prompts */
 const suave=quieto?'auto':'smooth';
 const ir=id=>{history.replaceState(null,'','#'+id);abrir(id);scrollTo({top:$('main').getBoundingClientRect().top+scrollY,behavior:suave});$('#tab-'+id).focus({preventScroll:true})};
-$$('.saltos button').forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+/* Celular: anterior y siguiente, debajo de la caja del proyecto */
+const saltos=$('.saltos');
+saltos.innerHTML=`<button type="button"><i>${I.izq}</i><span><small></small> <b></b></span></button><button type="button"><span><small></small> <b></b></span><i>${I.der}</i></button>`;
+const verSaltos=()=>{
+ const n=PROYECTOS.findIndex(p=>!$(`#${p.id}-panel`).hidden);
+ [[n-1,'Anterior'],[(n+1)%PROYECTOS.length,'Siguiente']].forEach(([q,t],i)=>{
+  const o=PROYECTOS.at(q), b=saltos.children[i];
+  $('small',b).textContent=T(t); $('b',b).textContent=T(o.tab); b.onclick=()=>ir(o.id);
+ });
+};
 const revisar=PROYECTOS.map((p,n)=>{
  const panel=$(`#${p.id}-panel`), tira=$('.tira',panel), ps=$$('.paso',tira), atras=$('.atras',panel), sig=$('.adelante',panel);
  const otro=PROYECTOS[(n+1)%PROYECTOS.length]; let k=0;
@@ -163,7 +170,7 @@ const abrir=(id,mover)=>{
   $(`#${t.dataset.id}-panel`).hidden=!si;
   if(si&&t.parentElement.scrollWidth>t.parentElement.clientWidth)t.parentElement.scrollTo({left:t.offsetLeft-t.parentElement.offsetLeft-20});
  });
- revisar.forEach(f=>f());
+ revisar.forEach(f=>f()); verSaltos();
  if(mover){
   const y=$('main').getBoundingClientRect().top+scrollY;
   if(scrollY>y)scrollTo(0,y);
@@ -203,10 +210,10 @@ document.addEventListener('click',async e=>{
 }
 $$('#idioma button').forEach(b=>b.onclick=()=>{
  if((b.dataset.l==='en')===ingles)return;
- ingles=!ingles; traducir(); revisar.forEach(f=>f());
+ ingles=!ingles; traducir(); revisar.forEach(f=>f()); verSaltos();
  const u=new URL(location.href); ingles?u.searchParams.delete('lang'):u.searchParams.set('lang','es');
  try{history.replaceState(null,'',u)}catch{}
  resaltar();
 });
-traducir(); revisar.forEach(f=>f());
+traducir(); revisar.forEach(f=>f()); verSaltos();
 }

@@ -9,7 +9,8 @@ const EN={
 "Autos":"Cars","Serie animada":"Animated series","Para divertirme":"Just for fun","Producto":"Product","Reels para redes":"Social media reels",
 "Motor":"Model",
 "Ver prompt":"See prompt","Cerrar prompt":"Close prompt","Copiar prompt":"Copy prompt","Copiado":"Copied","Texto seleccionado":"Text selected",
-"Ver más":"See more","Volver":"Back","Anterior":"Previous","Siguiente":"Next","Siguiente proyecto":"Next project",
+"Ver más":"See more","Volver":"Back","Otros proyectos":"Other projects",
+"Anterior":"Previous","Siguiente":"Next","Siguiente proyecto":"Next project",
 "Reproducir el video":"Play video","Pausar el video":"Pause video","Activar el sonido":"Turn sound on","Silenciar":"Mute",
 "Piezas de":"Pieces from",
 

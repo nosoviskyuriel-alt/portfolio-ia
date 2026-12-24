@@ -222,13 +222,12 @@ footer :focus-visible{outline-color:#fff}
 /* En el celular: pasar de proyecto sin recorrer toda la tira */
 .saltos{display:none}
 @media(max-width:760px){
- .saltos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-right:calc(var(--borde) - var(--marco));padding-top:16px;border-top:1px solid #ffffff33}
- .saltos button{display:flex;align-items:center;gap:10px;min-height:64px;padding:0;background:none;border:0;text-align:left;line-height:1.2}
+ .saltos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px var(--marco) 0}
+ .saltos button{display:flex;align-items:center;gap:8px;min-height:72px;padding:10px;background:var(--gris);border:0;border-radius:var(--r1);text-align:left;line-height:1.2}
  .saltos button:last-child{justify-content:flex-end;text-align:right}
  .saltos small,.saltos b{display:block;font-size:var(--chico)}
- .saltos small{color:#d0cac7}
- .saltos i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--fluo);color:var(--tinta)}
- .mandos .adelante i{background:#fff}
+ .saltos small{color:var(--suave)}
+ .saltos i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--fluo);color:var(--tinta)}
  .mandos .fin{display:none}
 }
 /* En el celular todas las cajas arrancan a la misma distancia del borde y tienen el mismo aire adentro */
@@ -238,9 +237,6 @@ footer :focus-visible{outline-color:#fff}
  .panel{padding-left:var(--dentro)}
  .texto{padding-right:var(--dentro)}
  .mandos{padding-right:var(--dentro)}
- .saltos{margin-right:var(--dentro)}
- .saltos button{gap:8px}
- .saltos i{width:42px;height:42px}
  .usos{margin-inline:calc(var(--marco) - var(--borde))}
  summary{padding-left:var(--dentro)}
  .abierto{padding-inline:var(--dentro)}
