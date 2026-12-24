@@ -17,6 +17,7 @@ const traducir=()=>{
   if(Object.hasOwn(de,t))e.setAttribute(a,de[t]);
  }));
  $$('.tira').forEach(t=>t.setAttribute('aria-label',T('Piezas de')+' '+$('h2',t.closest('.panel')).textContent));
+ $$('.par').forEach(p=>{const t=$('.prompt',p), n=$('figcaption span',p);if(t&&n)t.setAttribute('aria-label','Prompt: '+n.textContent)});
  document.documentElement.lang=ingles?'en':'es-AR'; document.title=T('Uriel Nosovisky, imagen y video con IA');
  $$('#idioma button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.l==='en')===ingles));
 };
