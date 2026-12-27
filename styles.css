@@ -117,10 +117,10 @@ html:not([lang=en]) .postura .en,html[lang=en] .postura .es{display:none}
 summary{display:flex;align-items:center;gap:12px 20px;list-style:none;cursor:pointer;padding:clamp(18px,1.9vw,30px) clamp(18px,2.3vw,38px);border-radius:var(--r1)}
 summary::-webkit-details-marker{display:none}
 summary h3{font-size:clamp(1.375rem,2.1vw,2.1rem)}
-summary p{margin-left:auto;font-size:var(--texto);font-weight:600;color:var(--suave)}
-summary i{flex:none;width:50px;height:50px;border-radius:50%;background:linear-gradient(var(--tinta),var(--tinta)) 50%/18px 2.5px no-repeat,linear-gradient(var(--tinta),var(--tinta)) 50%/2.5px 18px no-repeat,#fff;transition:background-color .2s}
-[open]>summary i{background-size:18px 2.5px,0 0;background-color:var(--fluo)}
-@media(hover:hover){summary:hover i{background-color:var(--fluo)}}
+summary p{margin-left:auto;font-size:var(--chico);font-weight:500;color:var(--suave)}
+summary i{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(var(--tinta),var(--tinta)) 50%/15px 2px no-repeat,linear-gradient(var(--tinta),var(--tinta)) 50%/2px 15px no-repeat,#fff;transition:background-color .2s,rotate .3s ease}
+[open]>summary i{rotate:45deg;background-color:var(--fluo)}
+@media(hover:hover){summary:hover i{rotate:45deg;background-color:var(--fluo)}}
 .abierto{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:var(--hueco);padding:6px clamp(18px,2.3vw,38px) clamp(20px,2.3vw,38px)}
 .abierto+.abierto{margin:0 clamp(18px,2.3vw,38px);padding-inline:0;padding-top:clamp(22px,2.3vw,38px);border-top:1px solid #17120f2e}
 .para{max-width:40ch;text-wrap:pretty}
@@ -137,18 +137,22 @@ h4{margin:0 0 8px;font-size:var(--medio);font-weight:700;line-height:1.2;letter-
 .fotos img{width:100%;height:100%;object-fit:cover;border-radius:var(--r2)}
 #par{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
-/* Cierre */
-footer{background:var(--tinta);color:#fff;margin:0 var(--marco) var(--marco);border-radius:var(--r1);padding-block:clamp(56px,7vw,120px) 18px}
-footer .ancho{padding-inline:calc(var(--borde) - var(--marco))}
-footer h2{font-size:clamp(2.5rem,5.85vw,8.2rem);line-height:1;letter-spacing:-.03em}
-#contacto{display:flex;gap:12px;margin-top:clamp(32px,4vw,68px)}
-#contacto a{display:grid;place-items:center;width:clamp(60px,5.2vw,82px);aspect-ratio:1;border-radius:var(--r2);background:#ffffff1f;border:1px solid #ffffff40;color:#fff;transition:background .2s,color .2s}
+/* Cierre: la página termina con las puntas redondeadas, cerca de los contactos; al bajar se levanta y descubre el footer que espera quieto detrás */
+.telon{position:relative;z-index:1;background:#fff;overflow:clip;border-radius:0 0 clamp(30px,5vw,88px) clamp(30px,5vw,88px)}
+.llamado .ancho{padding-block:clamp(40px,5vw,90px) clamp(36px,3.6vw,64px)}
+.llamado h2{font-size:clamp(2.5rem,5.85vw,8.2rem);line-height:1;letter-spacing:-.03em}
+#contacto{display:flex;gap:12px;margin-top:clamp(28px,3vw,52px)}
+#contacto a{display:grid;place-items:center;width:clamp(60px,5.2vw,82px);aspect-ratio:1;border-radius:var(--r2);background:var(--tinta);color:#fff;transition:background .2s,color .2s}
 @media(hover:hover){#contacto a:hover{background:var(--fluo);color:var(--tinta)}}
 #contacto svg{width:28px;height:28px}
-.pie{display:flex;flex-wrap:wrap;gap:4px 40px;align-items:center;margin-top:clamp(48px,6vw,104px);padding-top:12px;border-top:1px solid #ffffff33;font-size:var(--chico)}
-.pie p:first-child{font-weight:700}
-.pie a{margin-left:auto;color:#fff;padding-block:12px;text-underline-offset:6px}
-footer :focus-visible{outline-color:#fff}
+footer{position:sticky;bottom:0;z-index:0;background:var(--fluo);color:var(--tinta);overflow:hidden;margin-top:calc(-1*clamp(30px,5vw,88px));padding-top:clamp(30px,5vw,88px)}
+.atajos{display:flex;flex-wrap:wrap;gap:0 clamp(20px,2.2vw,40px);padding-top:clamp(20px,2.4vw,44px)}
+.atajos>*{padding:10px 0;border:0;background:none;color:inherit;font:400 .9375rem/1.5 Archivo,sans-serif;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.subir{margin-left:auto}
+@media(hover:hover){.atajos>:hover{text-decoration-color:transparent}}
+footer :focus-visible{outline-color:var(--tinta)}
+.firma{display:block;width:calc(100% - 2*var(--marco));height:auto;margin:clamp(72px,9vw,170px) var(--marco) 0;overflow:hidden}
+.firma text{font:800 100px Archivo,sans-serif;font-stretch:125%;letter-spacing:-.045em;fill:var(--tinta)}
 
 @media(max-width:1000px){
  .panel{grid-template-columns:minmax(0,1fr);gap:28px;--alto:clamp(340px,60svh,640px)}
@@ -165,7 +169,6 @@ footer :focus-visible{outline-color:#fff}
  .nav h1{order:2;grid-column:span 2;width:auto;font-size:2.05rem}
  .nav p{justify-self:start;grid-column:span 2;padding:0}
  #idioma{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);box-shadow:0 4px 18px #0000003d}
- footer{padding-bottom:92px}
  .cine video{aspect-ratio:1/1;object-position:62% 50%}
  .barra{position:static;width:auto;max-width:none;margin:0 var(--borde) 18px}
  .barra .ancho{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
@@ -187,7 +190,7 @@ footer :focus-visible{outline-color:#fff}
  summary{flex-wrap:wrap;position:relative;padding-right:84px}
  summary h3,summary p{width:100%;margin:0}
  summary p{font-size:var(--chico);margin-top:-8px}
- summary i{position:absolute;right:18px;top:calc(50% - 25px)}
+ summary i{position:absolute;right:18px;top:calc(50% - 21px)}
  .globo,.caja,.fotos{height:310px}
  .charla.hace{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
  .charla .globo{height:auto}
@@ -239,6 +242,11 @@ footer :focus-visible{outline-color:#fff}
  summary{padding-left:var(--dentro)}
  .abierto{padding-inline:var(--dentro)}
  .abierto+.abierto{margin-inline:var(--dentro);padding-inline:0}
- footer .ancho{padding-inline:var(--dentro)}
 }
 @media(max-width:760px){summary i{right:var(--dentro)}}
+@media(max-width:760px){
+ .firma{margin-top:72px}
+ #idioma{transition:opacity .25s,visibility .25s}
+ #idioma.guardado{opacity:0;visibility:hidden}
+}
+

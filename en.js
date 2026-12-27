@@ -104,5 +104,6 @@ const EN={
 
 "¿Hacemos algo juntos?":"Shall we make something together?",
 "Mandarme un mail":"Email me",
-"Volver arriba":"Back to top"
+"Volver arriba":"Back to top",
+"Ver proyectos":"See projects"
 };

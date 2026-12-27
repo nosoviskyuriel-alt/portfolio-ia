@@ -159,7 +159,19 @@ const revisar=PROYECTOS.map((p,n)=>{
  return ver;
 });
 
-$('.pie a').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:quieto?'auto':'smooth'})};
+/* Footer: atajos y firma */
+{
+ $('.proyectos').onclick=e=>{e.preventDefault();scrollTo({top:$('main').getBoundingClientRect().top+scrollY,behavior:suave});$('#tabs [aria-selected=true]').focus({preventScroll:true})};
+ $('.subir').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:suave})};
+ /* El footer está detrás del telón: si se llega con el teclado, bajar para verlo */
+ $('footer').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))scrollTo(0,document.documentElement.scrollHeight)});
+ const s=$('.firma'), t=$('text',s);
+ /* el recuadro se ajusta al ancho de las letras y corta solo la cola de la y */
+ const ajustar=()=>{const b=t.getBBox();s.setAttribute('viewBox',`${b.x+3.500} -71 ${b.width-3} 84`)};
+ document.fonts.ready.then(ajustar); ajustar();
+ /* En el celular las banderas se corren al llegar al footer para no tapar la firma */
+ addEventListener('scroll',()=>$('#idioma').classList.toggle('guardado',innerHeight+scrollY>document.documentElement.scrollHeight-$('footer').offsetHeight+40),{passive:true});
+}
 
 /* Tabs */
 const tabs=$$('#tabs [role=tab]');
@@ -217,3 +229,4 @@ $$('#idioma button').forEach(b=>b.onclick=()=>{
 });
 traducir(); revisar.forEach(f=>f()); verSaltos();
 }
+
