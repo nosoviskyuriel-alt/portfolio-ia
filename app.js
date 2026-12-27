@@ -160,7 +160,7 @@ const revisar=PROYECTOS.map((p,n)=>{
 });
 
 /* Footer: atajos y firma */
-{
+if($('.firma')){
  $('.proyectos').onclick=e=>{e.preventDefault();scrollTo({top:$('main').getBoundingClientRect().top+scrollY,behavior:suave});$('#tabs [aria-selected=true]').focus({preventScroll:true})};
  $('.subir').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:suave})};
  /* El footer está detrás del telón: si se llega con el teclado, bajar para verlo */

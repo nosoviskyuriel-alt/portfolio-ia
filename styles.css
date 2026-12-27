@@ -138,7 +138,7 @@ h4{margin:0 0 8px;font-size:var(--medio);font-weight:700;line-height:1.2;letter-
 #par{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
 /* Cierre: la página termina con las puntas redondeadas, cerca de los contactos; al bajar se levanta y descubre el footer que espera quieto detrás */
-.telon{position:relative;z-index:1;background:#fff;overflow:clip;border-radius:0 0 clamp(30px,5vw,88px) clamp(30px,5vw,88px)}
+.telon{position:relative;z-index:1;background:#fff;border-radius:0 0 clamp(30px,5vw,88px) clamp(30px,5vw,88px)}
 .llamado .ancho{padding-block:clamp(40px,5vw,90px) clamp(36px,3.6vw,64px)}
 .llamado h2{font-size:clamp(2.5rem,5.85vw,8.2rem);line-height:1;letter-spacing:-.03em}
 #contacto{display:flex;gap:12px;margin-top:clamp(28px,3vw,52px)}
@@ -250,3 +250,7 @@ footer :focus-visible{outline-color:var(--tinta)}
  #idioma.guardado{opacity:0;visibility:hidden}
 }
 
+/* Página anterior guardada en el navegador: que se vea bien hasta que se actualice */
+body:not(:has(.telon)) footer{position:static;margin:0;padding-bottom:40px}
+.pie{display:flex;flex-wrap:wrap;gap:8px 40px;padding-top:40px}
+.pie a{color:inherit}
